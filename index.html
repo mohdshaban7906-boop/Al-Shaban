@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>القرآن الکریم | Quran Sharif</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<!-- ڈائمنڈ ٹاپ بٹن (شاندار، چمکدار، اینٹیک) -->
+<div id="diamondTopBtn" onclick="scrollToTop()" style="
+    position:fixed; 
+    bottom:25px; 
+    right:25px; 
+    width:70px; 
+    height:70px; 
+    background:linear-gradient(135deg, #d4a373, #e6c9a8, #b8976a); 
+    border:4px solid #fffef0; 
+    border-radius:50%; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    cursor:pointer; 
+    z-index:9999; 
+    box-shadow: 
+        0 0 30px rgba(212,163,115,0.8), 
+        0 0 60px rgba(212,163,115,0.5), 
+        inset 0 0 20px rgba(255,255,255,0.6); 
+    transform:rotate(45deg); 
+    transition:all 0.5s ease; 
+    animation:pulseDiamond 2s infinite;
+">
+    <span style="
+        font-size:1.8rem; 
+        color:#fffef0; 
+        transform:rotate(-45deg); 
+        font-weight:bold; 
+        text-shadow:0 0 10px #fff;
+    ">↑</span>
+</div>
+
+<script>
+function scrollToTop() {
+    window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+// صرف تب دکھاؤ جب نیچے اسکرول ہو
+window.onscroll = function() {
+    const btn = document.getElementById('diamondTopBtn');
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.opacity = '1';
+        btn.style.transform = 'rotate(45deg) scale(1.05)';
+    } else {
+        btn.style.opacity = '0.7';
+        btn.style.transform = 'rotate(45deg) scale(1)';
+    }
+};
+</script>
+
+<style>
+@keyframes pulseDiamond {
+    0%, 100% { 
+        box-shadow: 0 0 30px rgba(212,163,115,0.8), 0 0 60px rgba(212,163,115,0.5), inset 0 0 20px rgba(255,255,255,0.6); 
+    }
+    50% { 
+        box-shadow: 0 0 50px rgba(212,163,115,1), 0 0 90px rgba(212,163,115,0.7), inset 0 0 30px rgba(255,255,255,0.8); 
+    }
+}
+
+#diamondTopBtn:hover {
+    transform:rotate(45deg) scale(1.15) !important;
+    box-shadow: 0 0 70px rgba(212,163,115,1), 0 0 120px rgba(255,215,0,0.8) !important;
+}
+</style>
+
+<!-- نیکسٹ لیول فوٹر (اینٹیک، 3D، گولڈن) -->
+<footer style="
+    margin-top:80px; 
+    padding:60px 20px 40px; 
+    background:linear-gradient(135deg, #0f0f0f, #1a1a1a, #0f0f0f); 
+    color:#e6c9a8; 
+    text-align:center; 
+    position:relative; 
+    overflow:hidden;
+    font-family:'Noto Nastaliq Urdu',serif;
+    border-top:8px double #d4a373;
+">
+    <!-- اوپر گولڈن لائن اینیمیشن -->
+    <div style="
+        position:absolute; 
+        top:0; left:0; right:0; 
+        height:4px; 
+        background:linear-gradient(90deg, transparent, #d4a373, transparent); 
+        animation:shineLine 3s infinite;
+    "></div>
+
+    <!-- مین مواد -->
+    <div style="
+        max-width:1000px; 
+        margin:auto; 
+        position:relative; 
+        z-index:2;
+    ">
+        <h3 style="
+            font-size:2.2rem; 
+            color:#d4a373; 
+            margin-bottom:15px; 
+            text-shadow:0 0 20px #d4a373, 0 0 40px #b8976a; 
+            letter-spacing:2px;
+        ">
+            قرآنِ پاک
+        </h3>
+        <p style="
+            font-size:1.1rem; 
+            color:#ccc; 
+            margin:20px 0; 
+            line-height:1.8;
+        ">
+            محبت، ایمان اور عاجزی کے ساتھ بنائی گئی ویب سائٹ
+        </p>
+
+        <!-- لنکس -->
+        <div style="
+            display:flex; 
+            justify-content:center; 
+            gap:30px; 
+            margin:25px 0; 
+            flex-wrap:wrap;
+        ">
+            <a href="asma-ul-husna.html" style="
+                color:#e6c9a8; 
+                text-decoration:none; 
+                font-size:1rem; 
+                padding:10px 20px; 
+                border:2px solid #b8976a; 
+                border-radius:50px; 
+                transition:0.4s; 
+                box-shadow:0 0 15px rgba(212,163,115,0.3);
+            ">اَسْمَاءُ الْحُسْنٰی</a>
+
+            <a href="#" style="
+                color:#e6c9a8; 
+                text-decoration:none; 
+                font-size:1rem; 
+                padding:10px 20px; 
+                border:2px solid #b8976a; 
+                border-radius:50px; 
+                transition:0.4s; 
+                box-shadow:0 0 15px rgba(212,163,115,0.3);
+            ">دعائیں</a>
+
+            <a href="#" style="
+                color:#e6c9a8; 
+                text-decoration:none; 
+                font-size:1rem; 
+                padding:10px 20px; 
+                border:2px solid #b8976a; 
+                border-radius:50px; 
+                transition:0.4s; 
+                box-shadow:0 0 15px rgba(212,163,115,0.3);
+            ">رابطہ</a>
+        </div>
+
+        <!-- کاپی رائٹ -->
+        <p style="
+            font-size:0.9rem; 
+            color:#8d6e63; 
+            margin-top:30px;
+        ">
+            © 2025 قرآنِ پاک — تمام حقوق محفوظ ہیں
+        </p>
+
+        <!-- نیچے چمکدار لائن -->
+        <div style="
+            position:absolute; 
+            bottom:0; left:0; right:0; 
+            height:3px; 
+            background:linear-gradient(90deg, transparent, #b8976a, transparent);
+        "></div>
+    </div>
+
+    <!-- پس منظر میں چمکدار ڈائمنڈز -->
+    <div style="
+        position:absolute; 
+        top:20%; left:10%; 
+        width:15px; height:15px; 
+        background:#d4a373; 
+        transform:rotate(45deg); 
+        box-shadow:0 0 20px #d4a373; 
+        animation:floatDiamond 4s infinite ease-in-out;
+    "></div>
+    <div style="
+        position:absolute; 
+        top:60%; right:15%; 
+        width:12px; height:12px; 
+        background:#e6c9a8; 
+        transform:rotate(45deg); 
+        box-shadow:0 0 15px #e6c9a8; 
+        animation:floatDiamond 5s infinite ease-in-out 1s;
+    "></div>
+</footer>
+
+<style>
+@keyframes shineLine {
+    0%, 100% { transform:translateX(-100%); }
+    50% { transform:translateX(100%); }
+}
+
+@keyframes floatDiamond {
+    0%, 100% { transform:translateY(0) rotate(45deg); }
+    50% { transform:translateY(-15px) rotate(45deg); }
+}
+
+footer a:hover {
+    background:#d4a373; 
+    color:#1a1a1a; 
+    transform:translateY(-3px); 
+    box-shadow:0 0 25px rgba(212,163,115,0.8);
+}
+</style>
+
+<body>
+	
+
+    <section class="hero">
+    <img src="https://i.ibb.co/DJ86nyS/ee0b90bcebf01db881f26eb982d7d6b4.jpg"class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="arabic">القرآن الکریم</h1>
+        <h1 class="english">The Holy Quran</h1>
+        <p class="arabic">کلام اللہ کا نور</p>
+        <p class="english">The Light of Allah's Words</p>
+        <!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القرآن الکریم</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+    <h1 style="font-size:48px; color:#ffd700; text-shadow:0 0 25px #ffd700; margin-bottom:20px;">
+        القرآن الکریم
+    </h1>
+    <p style="font-size:30px; color:#fff; margin:30px 0;">کلام اللہ کا نور</p>
+
+    <!-- تیری پرانی گولڈن بٹن سٹائل -->
+    <a href="surah-list.html" 
+       style="background:linear-gradient(45deg,#b8860b,#ffd700); color:#000; padding:22px 70px; 
+              font-size:20px; font-weight:bold; text-decoration:none; border-radius:60px; 
+              margin:30px; display:inline-block; box-shadow:0 12px 30px rgba(255,215,0,0.6); 
+              transition:0.5s; font-family:'Amiri',serif;">
+       <i class="fas fa-book-quran"></i> قرآن پڑھیں
+    </a>
+
+    <div style="margin:50px 0; font-size:0px; color:#ffd700;">
+        <i class="fas fa-kaaba" style="animation:float 4s infinite;"></i>
+        <i class="fas fa-mosque" style="animation:float 4s infinite 0.5s;"></i>
+        <i class="fas fa-star-and-crescent" style="animation:float 4s infinite 1s;"></i>
+    </div>
+
+    <div style="color:#b8860b; font-size:18px; margin-top:40px; text-shadow:0 0 10px #ffd700;">
+
+    </div>
+</div>
+
+<style>
+@keyframes float {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-15px); }
+}
+</style>
+
+</body>
+</html>
+    </div>
+    <!-- Islamic Symbols -->
+    <div class="islamic-symbols">
+        <i class="fas fa-kaaba"></i>
+        <i class="fas fa-mosque"></i>
+        <i class="fas fa-star-and-crescent"></i>
+        <i class="fas fa-book-quran"></i>
+    </div>
+</section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="card">
+            <i class="fas fa-book-open"></i>
+            <h3>Quran Sharif</h3>
+            <p>Arabic + Urdu + English</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-praying-hands"></i>
+            <a href="duas.html" class="golden-dua-btn" style="text-decoration: none !important;">
+    <i class="fas fa-praying-hands"></i>
+    <div style="color: #DAA520 !important; font-weight: bold; font-size: 20px; font-family: 'Amiri', serif;">
+        روزانہ کی دعائیں
+    </div>
+    
+    <!-- ڈیلی آیت -->
+<div class="daily-ayah-card">
+    <h3>آج کی آیت</h3>
+    <p class="ayah-text">وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا</p>
+    <p class="ayah-translation">جو اللہ سے ڈرے گا، اللہ اس کے لیے راستہ نکال دے گا۔</p>
+    <p class="ayah-ref">(سورۃ الطلاق: 2)</p>
+</div>
+
+<style>
+.daily-ayah-card {
+    background: linear-gradient(135deg, #fff8e1, #ffecb3);
+    border: 2px solid #d4a373;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 30px auto;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+.daily-ayah-card h3 {
+    color: #b8976a;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+.ayah-text {
+    font-size: 1.8rem;
+    color: #5d4037;
+    margin: 15px 0;
+    direction: rtl;
+    font-family: 'Traditional Arabic', serif;
+}
+.ayah-translation {
+    font-size: 1.2rem;
+    color: #6d4c41;
+    font-style: italic;
+}
+.ayah-ref {
+    color: #8d6e63;
+    font-size: 0.95rem;
+    margin-top: 10px;
+}
+</style>
+    
+</a>
+            <p>Morning & Evening</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-clock"></i>
+            <h3>Namaz Timings</h3>
+            <p>Auto Location</p>
+        </div>
+    </section>
+    
+    
+    <!-- اللہ کے 99 نام کا سٹائیلش بٹن -->
+<div style="text-align: center; margin: 40px 0;">
+    <a href="asma-ul-husna.html" class="asma-btn">
+        <span class="btn-icon">✨</span>
+        اللہ کے 99 نام
+        <span class="btn-subtitle">اَسْمَاءُ الْحُسْنٰی</span>
+    </a>
+</div>
+
+<!-- بٹن کا CSS (آخر میں <style> میں ڈالو یا <head> میں) -->
+<style>
+.asma-btn {
+    display: inline-block;
+    padding: 18px 40px;
+    background: linear-gradient(135deg, #d4a373, #b8976a);
+    color: white;
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 8px 20px rgba(212, 163, 115, 0.4);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #e6c9a8;
+    text-align: center;
+}
+
+.asma-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(212, 163, 115, 0.6);
+    background: linear-gradient(135deg, #e6c9a8, #d4a373);
+    color: #3e2723;
+}
+
+.asma-btn .btn-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 8px;
+    animation: float 2s infinite ease-in-out;
+}
+
+.asma-btn .btn-subtitle {
+    display: block;
+    font-size: 1rem;
+    font-weight: normal;
+    margin-top: 6px;
+    color: #fffbe6;
+    letter-spacing: 1px;
+}
+
+.asma-btn:hover .btn-subtitle {
+    color: #5d4037;
+}
+
+/* اینیمیشن: ستارہ جیسا اُٹھنا نیچے ہونا */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* موبائل ریسپانسیو */
+@media (max-width: 768px) {
+    .asma-btn {
+        padding: 16px 32px;
+        font-size: 1.4rem;
+    }
+    .asma-btn .btn-icon { font-size: 1.6rem; }
+}
+</style>
+<!-- تسبیح کا چھوٹا بٹن (99 ناموں سے بھی چھوٹا) -->
+<div style="text-align:center; margin:40px 0;">
+    <button onclick="openTasbih()" style="
+        padding:16px 35px; 
+        background:linear-gradient(135deg, #b8976a, #d4a373); 
+        color:#fffef0; 
+        font-family:'Noto Nastaliq Urdu',serif; 
+        font-size:1.4rem; 
+        font-weight:bold; 
+        border:none; 
+        border-radius:50px; 
+        box-shadow:0 8px 20px rgba(212,163,115,0.4); 
+        border:2px solid #e6c9a8; 
+        cursor:pointer; 
+        display:inline-flex; 
+        align-items:center; 
+        gap:8px;
+    ">
+        <span style="font-size:1.6rem;"</span> تسبیح
+    </button>
+</div>
+
+    <!-- Language Switch -->
+    <div class="lang-switch">
+        <button onclick="changeLang('en')" class="active">EN</button>
+        <button onclick="changeLang('ur')">اردو</button>
+    </div>
+
+    <footer>
+        <p>© 2025 القرآن الکریم | اللہ کے نام سے</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+<!-- تسبیح پاپ اپ (تمہاری MP3 آواز والی) -->
+<div id="tasbihModal" style="
+    display:none; 
+    position:fixed; top:0; left:0; width:100%; height:100%; 
+    background:rgba(0,0,0,0.9); 
+    z-index:9999; 
+    justify-content:center; align-items:center; flex-direction:column;
+    font-family:'Noto Nastaliq Urdu',serif;
+">
+    <!-- کلوز بٹن -->
+    <button onclick="closeTasbih()" style="
+        position:absolute; top:20px; right:20px; 
+        background:#d4a373; color:white; 
+        border:none; border-radius:50%; 
+        width:50px; height:50px; 
+        font-size:1.5rem; cursor:pointer;
+    ">×</button>
+
+    <!-- کاؤنٹر -->
+    <div style="color:#d4a373; font-size:2.5rem; margin-bottom:20px; font-weight:bold;">
+        گنتی: <span id="beadCount">0</span>
+    </div>
+
+    <!-- تسبیح مالا -->
+    <div id="tasbihBeads" style="
+        display:flex; flex-wrap:wrap; justify-content:center; 
+        gap:12px; max-width:400px; padding:20px;
+    "></div>
+
+    <!-- ری سیٹ بٹن -->
+    <button onclick="resetTasbih()" style="
+        margin-top:30px; padding:12px 30px; 
+        background:#b8976a; color:white; 
+        border:none; border-radius:50px; 
+        font-size:1.1rem; cursor:pointer;
+    ">ری سیٹ کریں</button>
+</div>
+
+<!-- تمہاری MP3 فائل کا آڈیو -->
+<audio id="mySound" preload="auto">
+    <source src="https://uploadnow.io/f/CDZxbZY" type="audio/mpeg">
+</audio>
+
+<script>
+// تسبیح کھولو
+function openTasbih() {
+    document.getElementById('tasbihModal').style.display = 'flex';
+    createBeads();
+}
+
+// تسبیح بند کرو
+function closeTasbih() {
+    document.getElementById('tasbihModal').style.display = 'none';
+}
+
+// تمہاری MP3 آواز چلاؤ
+function playMySound() {
+    const sound = document.getElementById('mySound');
+    sound.currentTime = 0;
+    sound.play().catch(e => {
+        console.log("آواز نہیں چلی:", e);
+    });
+}
+
+// موتی بناؤ
+function createBeads() {
+    const container = document.getElementById('tasbihBeads');
+    container.innerHTML = '';
+    let count = 0;
+
+    for (let i = 0; i < 33; i++) {
+        const bead = document.createElement('div');
+        bead.style.cssText = `
+            width:45px; height:45px; 
+            background:radial-gradient(circle, #fffef0, #d4a373); 
+            border:3px solid #b8976a; 
+            border-radius:50%; 
+            cursor:pointer; 
+            box-shadow:0 5px 15px rgba(0,0,0,0.3); 
+            transition:all 0.3s ease;
+        `;
+
+        bead.onclick = function() {
+            count++;
+            document.getElementById('beadCount').textContent = count;
+            this.style.background = 'radial-gradient(circle, #ffecb3, #d4a373)';
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 200);
+
+            // تمہاری MP3 آواز چلاؤ
+            playMySound();
+
+            // ہر 33 پر ری سیٹ
+            if (count >= 33) {
+                setTimeout(() => {
+                    alert('سبحان اللہ! 33 مکمل — اب الحمدللہ شروع کریں');
+                    resetTasbih();
+                }, 300);
+            }
+        };
+
+        container.appendChild(bead);
+    }
+}
+
+// ری سیٹ کرو
+function resetTasbih() {
+    document.getElementById('beadCount').textContent = '0';
+    createBeads();
+}
+</script>

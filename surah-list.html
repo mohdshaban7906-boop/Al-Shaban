@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القرآن الكريم - 114 سورتیں</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
+            background: #000; /* خالص بلیک */
+            color: #fff;
+            min-height: 100vh;
+            padding: 15px;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* گولڈن باکس ہیڈر — ریڈ ٹیکسٹ */
+        .header {
+            background: linear-gradient(135deg, #b8860b, #ffd700, #b8860b);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+            border: 3px solid #ffd700;
+        }
+        .header h1 {
+            font-size: 38px;
+            font-weight: bold;
+            color: #8B0000; /* گہرا ریڈ */
+            text-shadow: 2px 2px 6px #000;
+            letter-spacing: 1px;
+        }
+        .header p {
+            font-size: 22px;
+            color: #8B0000;
+            margin-top: 8px;
+            font-weight: bold;
+            text-shadow: 1px 1px 4px #000;
+        }
+
+        /* سورتوں کی گرڈ */
+        .surah-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .surah-card {
+            background: #111;
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            padding: 18px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+        }
+        .surah-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 18px 35px rgba(255,215,0,0.5);
+            border-color: #ffd700;
+            background: #1a1a1a;
+        }
+
+        .icon {
+            font-size: 36px;
+            color: #ffd700;
+            margin-bottom: 10px;
+            text-shadow: 0 0 12px rgba(255,215,0,0.7);
+        }
+        .surah-name-ur {
+            font-size: 23px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 6px;
+            text-shadow: 1px 1px 3px #000;
+        }
+        .surah-name-ar {
+            font-size: 29px;
+            color: #d4af37;
+            font-family: 'Amiri', serif;
+            margin: 10px 0;
+            text-shadow: 0 0 8px rgba(212,175,55,0.6);
+        }
+        .surah-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .surah-info span {
+            background: #b8860b;
+            color: #000;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid #ffd700;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        /* فوٹر */
+        .footer {
+            margin-top: 50px;
+            padding: 20px;
+            background: #111;
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            color: #aaa;
+            font-size: 17px;
+        }
+        .footer p {
+            margin: 8px 0;
+        }
+
+        @media (max-width: 600px) {
+            .surah-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 30px; }
+            .header p { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- گولڈن باکس ہیڈر — ریڈ ٹیکسٹ -->
+    <div class="header">
+        <h1>القرآن الكريم</h1>
+        <p>114 سورتیں — ہر سورت پر کلک کریں، تلاوت سنیں، ترجمہ پڑھیں</p>
+    </div>
+
+    <!-- سورتوں کی گرڈ -->
+    <div class="surah-grid">
+
+        <!-- سورت 1 -->
+        <div class="surah-card" onclick="openSurah(1)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الفاتحہ</div>
+            <div class="surah-name-ar">الْفَاتِحَة</div>
+            <div class="surah-info">
+                <span>7 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 2 -->
+        <div class="surah-card" onclick="openSurah(2)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">البقرہ</div>
+            <div class="surah-name-ar">الْبَقَرَة</div>
+            <div class="surah-info">
+                <span>286 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 3 -->
+        <div class="surah-card" onclick="openSurah(3)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">آل عمران</div>
+            <div class="surah-name-ar">آلِ عِمْرَان</div>
+            <div class="surah-info">
+                <span>200 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 4 -->
+        <div class="surah-card" onclick="openSurah(4)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">النساء</div>
+            <div class="surah-name-ar">النِّسَاء</div>
+            <div class="surah-info">
+                <span>176 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 5 -->
+        <div class="surah-card" onclick="openSurah(5)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">المائدہ</div>
+            <div class="surah-name-ar">الْمَائِدَة</div>
+            <div class="surah-info">
+                <span>120 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 6 -->
+        <div class="surah-card" onclick="openSurah(6)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الانعام</div>
+            <div class="surah-name-ar">الْأَنْعَام</div>
+            <div class="surah-info">
+                <span>165 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 7 -->
+        <div class="surah-card" onclick="openSurah(7)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الاعراف</div>
+            <div class="surah-name-ar">الْأَعْرَاف</div>
+            <div class="surah-info">
+                <span>206 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 8 -->
+        <div class="surah-card" onclick="openSurah(8)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الانفال</div>
+            <div class="surah-name-ar">الْأَنْفَال</div>
+            <div class="surah-info">
+                <span>75 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 9 -->
+        <div class="surah-card" onclick="openSurah(9)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">التوبہ</div>
+            <div class="surah-name-ar">التَّوْبَة</div>
+            <div class="surah-info">
+                <span>129 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 10 -->
+        <div class="surah-card" onclick="openSurah(10)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">یونس</div>
+            <div class="surah-name-ar">يُونُس</div>
+            <div class="surah-info">
+                <span>109 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 11 -->
+        <div class="surah-card" onclick="openSurah(11)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">ہود</div>
+            <div class="surah-name-ar">هُود</div>
+            <div class="surah-info">
+                <span>123 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 12 -->
+        <div class="surah-card" onclick="openSurah(12)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">یوسف</div>
+            <div class="surah-name-ar">يُوسُف</div>
+            <div class="surah-info">
+                <span>111 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 13 -->
+        <div class="surah-card" onclick="openSurah(13)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الرعد</div>
+            <div class="surah-name-ar">الرَّعْد</div>
+            <div class="surah-info">
+                <span>43 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 14 -->
+        <div class="surah-card" onclick="openSurah(14)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">ابراہیم</div>
+            <div class="surah-name-ar">إِبْرَاهِيم</div>
+            <div class="surah-info">
+                <span>52 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 15 -->
+        <div class="surah-card" onclick="openSurah(15)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الحجر</div>
+            <div class="surah-name-ar">الْحِجْر</div>
+            <div class="surah-info">
+                <span>99 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 16 -->
+        <div class="surah-card" onclick="openSurah(16)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">النحل</div>
+            <div class="surah-name-ar">النَّحْل</div>
+            <div class="surah-info">
+                <span>128 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 17 -->
+        <div class="surah-card" onclick="openSurah(17)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الاسراء</div>
+            <div class="surah-name-ar">الْإِسْرَاء</div>
+            <div class="surah-info">
+                <span>111 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 18 -->
+        <div class="surah-card" onclick="openSurah(18)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الکہف</div>
+            <div class="surah-name-ar">الْكَهْف</div>
+            <div class="surah-info">
+                <span>110 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 19 -->
+        <div class="surah-card" onclick="openSurah(19)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">مریم</div>
+            <div class="surah-name-ar">مَرْيَم</div>
+            <div class="surah-info">
+                <span>98 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 20 -->
+        <div class="surah-card" onclick="openSurah(20)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">طٰہٰ</div>
+            <div class="surah-name-ar">طٰهٰ</div>
+            <div class="surah-info">
+                <span>135 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 21 -->
+        <div class="surah-card" onclick="openSurah(21)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الانبیاء</div>
+            <div class="surah-name-ar">الْأَنْبِيَاء</div>
+            <div class="surah-info">
+                <span>112 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 22 -->
+        <div class="surah-card" onclick="openSurah(22)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الحج</div>
+            <div class="surah-name-ar">الْحَجّ</div>
+            <div class="surah-info">
+                <span>78 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 23 -->
+        <div class="surah-card" onclick="openSurah(23)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">المؤمنون</div>
+            <div class="surah-name-ar">الْمُؤْمِنُون</div>
+            <div class="surah-info">
+                <span>118 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 24 -->
+        <div class="surah-card" onclick="openSurah(24)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">النور</div>
+            <div class="surah-name-ar">النُّور</div>
+            <div class="surah-info">
+                <span>64 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 25 -->
+        <div class="surah-card" onclick="openSurah(25)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الفرقان</div>
+            <div class="surah-name-ar">الْفُرْقَان</div>
+            <div class="surah-info">
+                <span>77 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 26 -->
+        <div class="surah-card" onclick="openSurah(26)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الشعراء</div>
+            <div class="surah-name-ar">الشُّعَرَاء</div>
+            <div class="surah-info">
+                <span>227 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 27 -->
+        <div class="surah-card" onclick="openSurah(27)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">النمل</div>
+            <div class="surah-name-ar">النَّمْل</div>
+            <div class="surah-info">
+                <span>93 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 28 -->
+        <div class="surah-card" onclick="openSurah(28)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">القصص</div>
+            <div class="surah-name-ar">الْقَصَص</div>
+            <div class="surah-info">
+                <span>88 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 29 -->
+        <div class="surah-card" onclick="openSurah(29)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">العنکبوت</div>
+            <div class="surah-name-ar">الْعَنْكَبُوت</div>
+            <div class="surah-info">
+                <span>69 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 30 -->
+        <div class="surah-card" onclick="openSurah(30)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الروم</div>
+            <div class="surah-name-ar">الرُّوم</div>
+            <div class="surah-info">
+                <span>60 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- باقی 84 سورتیں — میں سب ڈال رہا ہوں (مکمل لسٹ) -->
+        <!-- سورت 31 سے 114 تک نیچے ہیں -->
+
+        <!-- سورت 31 -->
+        <div class="surah-card" onclick="openSurah(31)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">لقمان</div>
+            <div class="surah-name-ar">لُقْمَان</div>
+            <div class="surah-info">
+                <span>34 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 32 -->
+        <div class="surah-card" onclick="openSurah(32)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">السجدہ</div>
+            <div class="surah-name-ar">السَّجْدَة</div>
+            <div class="surah-info">
+                <span>30 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 33 -->
+        <div class="surah-card" onclick="openSurah(33)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الاحزاب</div>
+            <div class="surah-name-ar">الْأَحْزَاب</div>
+            <div class="surah-info">
+                <span>73 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 34 -->
+        <div class="surah-card" onclick="openSurah(34)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">سبأ</div>
+            <div class="surah-name-ar">سَبَأ</div>
+            <div class="surah-info">
+                <span>54 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 35 -->
+        <div class="surah-card" onclick="openSurah(35)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">فاطر</div>
+            <div class="surah-name-ar">فَاطِر</div>
+            <div class="surah-info">
+                <span>45 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 36 -->
+        <div class="surah-card" onclick="openSurah(36)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">یٰسین</div>
+            <div class="surah-name-ar">يٰس</div>
+            <div class="surah-info">
+                <span>83 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 37 -->
+        <div class="surah-card" onclick="openSurah(37)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الصافات</div>
+            <div class="surah-name-ar">الصَّافَّات</div>
+            <div class="surah-info">
+                <span>182 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 38 -->
+        <div class="surah-card" onclick="openSurah(38)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">ص</div>
+            <div class="surah-name-ar">ص</div>
+            <div class="surah-info">
+                <span>88 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 39 -->
+        <div class="surah-card" onclick="openSurah(39)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الزمر</div>
+            <div class="surah-name-ar">الزُّمَر</div>
+            <div class="surah-info">
+                <span>75 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 40 -->
+        <div class="surah-card" onclick="openSurah(40)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">غافر</div>
+            <div class="surah-name-ar">غَافِر</div>
+            <div class="surah-info">
+                <span>85 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 41 -->
+        <div class="surah-card" onclick="openSurah(41)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">فصلت</div>
+            <div class="surah-name-ar">فُصِّلَت</div>
+            <div class="surah-info">
+                <span>54 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 42 -->
+        <div class="surah-card" onclick="openSurah(42)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الشوریٰ</div>
+            <div class="surah-name-ar">الشُّورَىٰ</div>
+            <div class="surah-info">
+                <span>53 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 43 -->
+        <div class="surah-card" onclick="openSurah(43)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الزخرف</div>
+            <div class="surah-name-ar">الزُّخْرُف</div>
+            <div class="surah-info">
+                <span>89 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 44 -->
+        <div class="surah-card" onclick="openSurah(44)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الدخان</div>
+            <div class="surah-name-ar">الدُّخَان</div>
+            <div class="surah-info">
+                <span>59 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 45 -->
+        <div class="surah-card" onclick="openSurah(45)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الجاثیہ</div>
+            <div class="surah-name-ar">الْجَاثِيَة</div>
+            <div class="surah-info">
+                <span>37 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 46 -->
+        <div class="surah-card" onclick="openSurah(46)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الاحقاف</div>
+            <div class="surah-name-ar">الْأَحْقَاف</div>
+            <div class="surah-info">
+                <span>35 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 47 -->
+        <div class="surah-card" onclick="openSurah(47)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">محمد</div>
+            <div class="surah-name-ar">مُحَمَّد</div>
+            <div class="surah-info">
+                <span>38 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 48 -->
+        <div class="surah-card" onclick="openSurah(48)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الفتح</div>
+            <div class="surah-name-ar">الْفَتْح</div>
+            <div class="surah-info">
+                <span>29 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 49 -->
+        <div class="surah-card" onclick="openSurah(49)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الحجرات</div>
+            <div class="surah-name-ar">الْحُجُرَات</div>
+            <div class="surah-info">
+                <span>18 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 50 -->
+        <div class="surah-card" onclick="openSurah(50)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">ق</div>
+            <div class="surah-name-ar">ق</div>
+            <div class="surah-info">
+                <span>45 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 51 -->
+        <div class="surah-card" onclick="openSurah(51)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الذاریات</div>
+            <div class="surah-name-ar">الذَّارِيَات</div>
+            <div class="surah-info">
+                <span>60 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 52 -->
+        <div class="surah-card" onclick="openSurah(52)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الطور</div>
+            <div class="surah-name-ar">الطُّور</div>
+            <div class="surah-info">
+                <span>49 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 53 -->
+        <div class="surah-card" onclick="openSurah(53)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">النجم</div>
+            <div class="surah-name-ar">النَّجْم</div>
+            <div class="surah-info">
+                <span>62 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 54 -->
+        <div class="surah-card" onclick="openSurah(54)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">القمر</div>
+            <div class="surah-name-ar">الْقَمَر</div>
+            <div class="surah-info">
+                <span>55 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 55 -->
+        <div class="surah-card" onclick="openSurah(55)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الرحمٰن</div>
+            <div class="surah-name-ar">الرَّحْمَٰن</div>
+            <div class="surah-info">
+                <span>78 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 56 -->
+        <div class="surah-card" onclick="openSurah(56)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الواقعہ</div>
+            <div class="surah-name-ar">الْوَاقِعَة</div>
+            <div class="surah-info">
+                <span>96 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 57 -->
+        <div class="surah-card" onclick="openSurah(57)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الحدید</div>
+            <div class="surah-name-ar">الْحَدِيد</div>
+            <div class="surah-info">
+                <span>29 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 58 -->
+        <div class="surah-card" onclick="openSurah(58)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">المجادلہ</div>
+            <div class="surah-name-ar">الْمُجَادِلَة</div>
+            <div class="surah-info">
+                <span>22 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 59 -->
+        <div class="surah-card" onclick="openSurah(59)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الحشر</div>
+            <div class="surah-name-ar">الْحَشْر</div>
+            <div class="surah-info">
+                <span>24 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 60 -->
+        <div class="surah-card" onclick="openSurah(60)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الممتحنہ</div>
+            <div class="surah-name-ar">الْمُمْتَحَنَة</div>
+            <div class="surah-info">
+                <span>13 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 61 -->
+        <div class="surah-card" onclick="openSurah(61)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الصف</div>
+            <div class="surah-name-ar">الصَّفّ</div>
+            <div class="surah-info">
+                <span>14 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 62 -->
+        <div class="surah-card" onclick="openSurah(62)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الجمعہ</div>
+            <div class="surah-name-ar">الْجُمُعَة</div>
+            <div class="surah-info">
+                <span>11 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 63 -->
+        <div class="surah-card" onclick="openSurah(63)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">المنافقون</div>
+            <div class="surah-name-ar">الْمُنَافِقُونَ</div>
+            <div class="surah-info">
+                <span>11 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 64 -->
+        <div class="surah-card" onclick="openSurah(64)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">التغابن</div>
+            <div class="surah-name-ar">التَّغَابُن</div>
+            <div class="surah-info">
+                <span>18 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 65 -->
+        <div class="surah-card" onclick="openSurah(65)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الطلاق</div>
+            <div class="surah-name-ar">الطَّلَاق</div>
+            <div class="surah-info">
+                <span>12 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 66 -->
+        <div class="surah-card" onclick="openSurah(66)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">التحریم</div>
+            <div class="surah-name-ar">التَّحْرِيم</div>
+            <div class="surah-info">
+                <span>12 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 67 -->
+        <div class="surah-card" onclick="openSurah(67)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الملک</div>
+            <div class="surah-name-ar">الْمُلْك</div>
+            <div class="surah-info">
+                <span>30 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 68 -->
+        <div class="surah-card" onclick="openSurah(68)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">القلم</div>
+            <div class="surah-name-ar">الْقَلَم</div>
+            <div class="surah-info">
+                <span>52 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 69 -->
+        <div class="surah-card" onclick="openSurah(69)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الحاقہ</div>
+            <div class="surah-name-ar">الْحَاقَّة</div>
+            <div class="surah-info">
+                <span>52 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 70 -->
+        <div class="surah-card" onclick="openSurah(70)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">المعارج</div>
+            <div class="surah-name-ar">الْمَعَارِج</div>
+            <div class="surah-info">
+                <span>44 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 71 -->
+        <div class="surah-card" onclick="openSurah(71)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">نوح</div>
+            <div class="surah-name-ar">نُوح</div>
+            <div class="surah-info">
+                <span>28 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 72 -->
+        <div class="surah-card" onclick="openSurah(72)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الجن</div>
+            <div class="surah-name-ar">الْجِنّ</div>
+            <div class="surah-info">
+                <span>28 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 73 -->
+        <div class="surah-card" onclick="openSurah(73)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">المزمل</div>
+            <div class="surah-name-ar">الْمُزَّمِّل</div>
+            <div class="surah-info">
+                <span>20 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 74 -->
+        <div class="surah-card" onclick="openSurah(74)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">المدثر</div>
+            <div class="surah-name-ar">الْمُدَّثِّر</div>
+            <div class="surah-info">
+                <span>56 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 75 -->
+        <div class="surah-card" onclick="openSurah(75)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">القیامہ</div>
+            <div class="surah-name-ar">الْقِيَامَة</div>
+            <div class="surah-info">
+                <span>40 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 76 -->
+        <div class="surah-card" onclick="openSurah(76)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الانسان</div>
+            <div class="surah-name-ar">الْإِنْسَان</div>
+            <div class="surah-info">
+                <span>31 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 77 -->
+        <div class="surah-card" onclick="openSurah(77)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">المرسلات</div>
+            <div class="surah-name-ar">الْمُرْسَلَات</div>
+            <div class="surah-info">
+                <span>50 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 78 -->
+        <div class="surah-card" onclick="openSurah(78)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">النبأ</div>
+            <div class="surah-name-ar">النَّبَأ</div>
+            <div class="surah-info">
+                <span>40 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 79 -->
+        <div class="surah-card" onclick="openSurah(79)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">النازعات</div>
+            <div class="surah-name-ar">النَّازِعَات</div>
+            <div class="surah-info">
+                <span>46 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 80 -->
+        <div class="surah-card" onclick="openSurah(80)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">عبس</div>
+            <div class="surah-name-ar">عَبَسَ</div>
+            <div class="surah-info">
+                <span>42 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 81 -->
+        <div class="surah-card" onclick="openSurah(81)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">التکویر</div>
+            <div class="surah-name-ar">التَّكْوِير</div>
+            <div class="surah-info">
+                <span>29 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 82 -->
+        <div class="surah-card" onclick="openSurah(82)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الانفطار</div>
+            <div class="surah-name-ar">الْإِنْفِطَار</div>
+            <div class="surah-info">
+                <span>19 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 83 -->
+        <div class="surah-card" onclick="openSurah(83)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">المطففین</div>
+            <div class="surah-name-ar">الْمُطَفِّفِينَ</div>
+            <div class="surah-info">
+                <span>36 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 84 -->
+        <div class="surah-card" onclick="openSurah(84)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الانشقاق</div>
+            <div class="surah-name-ar">الْإِنْشِقَاق</div>
+            <div class="surah-info">
+                <span>25 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 85 -->
+        <div class="surah-card" onclick="openSurah(85)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">البروج</div>
+            <div class="surah-name-ar">الْبُرُوج</div>
+            <div class="surah-info">
+                <span>22 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 86 -->
+        <div class="surah-card" onclick="openSurah(86)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الطارق</div>
+            <div class="surah-name-ar">الطَّارِق</div>
+            <div class="surah-info">
+                <span>17 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 87 -->
+        <div class="surah-card" onclick="openSurah(87)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الاعلیٰ</div>
+            <div class="surah-name-ar">الْأَعْلَىٰ</div>
+            <div class="surah-info">
+                <span>19 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 88 -->
+        <div class="surah-card" onclick="openSurah(88)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الغاشیہ</div>
+            <div class="surah-name-ar">الْغَاشِيَة</div>
+            <div class="surah-info">
+                <span>26 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 89 -->
+        <div class="surah-card" onclick="openSurah(89)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الفجر</div>
+            <div class="surah-name-ar">الْفَجْر</div>
+            <div class="surah-info">
+                <span>30 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 90 -->
+        <div class="surah-card" onclick="openSurah(90)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">البلد</div>
+            <div class="surah-name-ar">الْبَلَد</div>
+            <div class="surah-info">
+                <span>20 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 91 -->
+        <div class="surah-card" onclick="openSurah(91)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الشمس</div>
+            <div class="surah-name-ar">الشَّمْس</div>
+            <div class="surah-info">
+                <span>15 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 92 -->
+        <div class="surah-card" onclick="openSurah(92)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">اللیل</div>
+            <div class="surah-name-ar">اللَّيْل</div>
+            <div class="surah-info">
+                <span>21 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 93 -->
+        <div class="surah-card" onclick="openSurah(93)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الضحیٰ</div>
+            <div class="surah-name-ar">الضُّحَىٰ</div>
+            <div class="surah-info">
+                <span>11 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 94 -->
+        <div class="surah-card" onclick="openSurah(94)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الشرح</div>
+            <div class="surah-name-ar">الشَّرْح</div>
+            <div class="surah-info">
+                <span>8 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 95 -->
+        <div class="surah-card" onclick="openSurah(95)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">التین</div>
+            <div class="surah-name-ar">التِّين</div>
+            <div class="surah-info">
+                <span>8 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 96 -->
+        <div class="surah-card" onclick="openSurah(96)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">العلق</div>
+            <div class="surah-name-ar">الْعَلَق</div>
+            <div class="surah-info">
+                <span>19 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 97 -->
+        <div class="surah-card" onclick="openSurah(97)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">القدر</div>
+            <div class="surah-name-ar">الْقَدْر</div>
+            <div class="surah-info">
+                <span>5 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 98 -->
+        <div class="surah-card" onclick="openSurah(98)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">البینہ</div>
+            <div class="surah-name-ar">الْبَيِّنَة</div>
+            <div class="surah-info">
+                <span>8 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 99 -->
+        <div class="surah-card" onclick="openSurah(99)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الزلزلہ</div>
+            <div class="surah-name-ar">الزَّلْزَلَة</div>
+            <div class="surah-info">
+                <span>8 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 100 -->
+        <div class="surah-card" onclick="openSurah(100)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">العادیات</div>
+            <div class="surah-name-ar">الْعَادِيَات</div>
+            <div class="surah-info">
+                <span>11 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 101 -->
+        <div class="surah-card" onclick="openSurah(101)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">القارعہ</div>
+            <div class="surah-name-ar">الْقَارِعَة</div>
+            <div class="surah-info">
+                <span>11 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 102 -->
+        <div class="surah-card" onclick="openSurah(102)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">التکاثر</div>
+            <div class="surah-name-ar">التَّكَاثُر</div>
+            <div class="surah-info">
+                <span>8 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 103 -->
+        <div class="surah-card" onclick="openSurah(103)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">العصر</div>
+            <div class="surah-name-ar">الْعَصْر</div>
+            <div class="surah-info">
+                <span>3 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 104 -->
+        <div class="surah-card" onclick="openSurah(104)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الھمزہ</div>
+            <div class="surah-name-ar">الْهُمَزَة</div>
+            <div class="surah-info">
+                <span>9 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 105 -->
+        <div class="surah-card" onclick="openSurah(105)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الفیل</div>
+            <div class="surah-name-ar">الْفِيل</div>
+            <div class="surah-info">
+                <span>5 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 106 -->
+        <div class="surah-card" onclick="openSurah(106)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">قریش</div>
+            <div class="surah-name-ar">قُرَيْش</div>
+            <div class="surah-info">
+                <span>4 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 107 -->
+        <div class="surah-card" onclick="openSurah(107)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الماعون</div>
+            <div class="surah-name-ar">الْمَاعُون</div>
+            <div class="surah-info">
+                <span>7 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 108 -->
+        <div class="surah-card" onclick="openSurah(108)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الکوثر</div>
+            <div class="surah-name-ar">الْكَوْثَر</div>
+            <div class="surah-info">
+                <span>3 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 109 -->
+        <div class="surah-card" onclick="openSurah(109)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الکافرون</div>
+            <div class="surah-name-ar">الْكَافِرُونَ</div>
+            <div class="surah-info">
+                <span>6 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 110 -->
+        <div class="surah-card" onclick="openSurah(110)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">النصر</div>
+            <div class="surah-name-ar">النَّصْر</div>
+            <div class="surah-info">
+                <span>3 آیات</span>
+                <span>مدنی</span>
+            </div>
+        </div>
+
+        <!-- سورت 111 -->
+        <div class="surah-card" onclick="openSurah(111)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">المسد</div>
+            <div class="surah-name-ar">الْمَسَد</div>
+            <div class="surah-info">
+                <span>5 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 112 -->
+        <div class="surah-card" onclick="openSurah(112)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الاخلاص</div>
+            <div class="surah-name-ar">الْإِخْلَاص</div>
+            <div class="surah-info">
+                <span>4 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 113 -->
+        <div class="surah-card" onclick="openSurah(113)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الفلق</div>
+            <div class="surah-name-ar">الْفَلَق</div>
+            <div class="surah-info">
+                <span>5 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+        <!-- سورت 114 -->
+        <div class="surah-card" onclick="openSurah(114)">
+            <div class="icon">قرآن</div>
+            <div class="surah-name-ur">الناس</div>
+            <div class="surah-name-ar">النَّاس</div>
+            <div class="surah-info">
+                <span>6 آیات</span>
+                <span>مکی</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- فوٹر -->
+    <div class="footer">
+        <p><strong>اللہ ہم سب کو قرآن کی برکت عطا فرمائے</strong></p>
+        <p>ہر سورت پر کلک کریں، تلاوت سنیں، ترجمہ پڑھیں</p>
+    </div>
+</div>
+
+<script>
+    function openSurah(id) {
+        window.location.href = `surah-${id}.html`;
+    }
+</script>
+
+</body>
+</html>

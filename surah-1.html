@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سورۃ الفاتحہ - 7 آیات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Nastaliq+Urdu:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000;
+            color: #ffd700;
+            font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
+            padding: 20px;
+            line-height: 2.5;
+        }
+        .container { max-width: 900px; margin: 0 auto; text-align: center; }
+        .header {
+            background: linear-gradient(135deg, #b8860b, #ffd700);
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            border: 2px solid #ffd700;
+            color: #8B0000;
+        }
+        .header h1 { font-size: 32px; font-weight: bold; }
+        .header p { font-size: 20px; margin-top: 8px; }
+
+        .ayat {
+            background: #111;
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 15px 0;
+            font-size: 24px;
+            color: #ffd700;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(255,215,0,0.2);
+        }
+        .ayat-number {
+            display: inline-block;
+            background: #b8860b;
+            color: #000;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 16px;
+        }
+        .translation {
+            font-size: 18px;
+            color: #aaa;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        .audio-btn {
+            background: #b8860b;
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .back-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #ffd700;
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>سورۃ الفاتحہ</h1>
+        <p>7 آیات | مکی</p>
+    </div>
+
+    <button class="audio-btn" onclick="playAudio()">تلاوت سنیں</button>
+
+    <div class="ayat">
+        <span class="ayat-number">1</span>
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        <div class="translation">اللہ کے نام سے جو رحمن و رحیم ہے</div>
+    </div>
+
+    <div class="ayat">
+        <span class="ayat-number">2</span>
+        الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+        <div class="translation">سب تعریفیں اللہ کے لیے ہیں جو تمام جہانوں کا رب ہے</div>
+    </div>
+
+    <div class="ayat">
+        <span class="ayat-number">3</span>
+        الرَّحْمَٰنِ الرَّحِيمِ
+        <div class="translation">جو نہایت رحم کرنے والا، مہربان ہے</div>
+    </div>
+
+    <div class="ayat">
+        <span class="ayat-number">4</span>
+        مَالِكِ يَوْمِ الدِّينِ
+        <div class="translation">جس دن کا مالک ہے وہ جزا کا دن</div>
+    </div>
+
+    <div class="ayat">
+        <span class="ayat-number">5</span>
+        إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
+        <div class="translation">ہم تیری ہی عبادت کرتے ہیں اور تجھ سے ہی مدد مانگتے ہیں</div>
+    </div>
+
+    <div class="ayat">
+        <span class="ayat-number">6</span>
+        اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ
+        <div class="translation">ہمیں سیدھا راستہ دکھا</div>
+    </div>
+
+    <div class="ayat">
+        <span class="ayat-number">7</span>
+        صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ
+        <div class="translation">ان لوگوں کا راستہ جن پر تو نے انعام کیا، نہ ان کا جو غضب کا شکار ہوئے اور نہ گمراہوں کا</div>
+    </div>
+    
+    
+    <p style="text-align: center; font-size: 24px; color: #afeeee; margin-top: 30px;">***سورۃ الفاتحہ مکمل ہوئی***</p>
+
+    <a href="surah-list.html" class="back-btn">واپس جائیں</a>
+</div>
+
+<script>
+    function playAudio() {
+        alert("تلاوت چل رہی ہے... (آڈیو لنک یہاں ڈال دیں)");
+        // مثال: new Audio('audio/surah1.mp3').play();
+    }
+</script>
+
+</body>
+</html>

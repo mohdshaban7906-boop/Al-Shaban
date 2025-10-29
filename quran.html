@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سورہ الفاتحہ - گولڈن تھیم</title>
+
+    <!-- اسلامی فونٹس -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            height: auto;
+            min-height: 100vh;
+            overflow-y: auto !important;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000000;
+            color: #ffd700;
+            font-family: 'Noto Naskh Arabic', serif;
+            text-align: center;
+            padding: 20px 15px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(255,215,0,0.1), transparent 70%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+            padding: 40px 25px;
+            border-radius: 30px;
+            box-shadow: 
+                0 0 30px rgba(255,215,0,0.4),
+                0 0 60px rgba(255,215,0,0.2),
+                inset 0 0 20px rgba(255,215,0,0.1);
+            border: 3px solid #ffd700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,215,0,0.03) 10px,
+                rgba(255,215,0,0.03) 20px
+            );
+            animation: shimmer 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(50px) translateY(50px); }
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: 52px;
+            color: #ffd700;
+            text-shadow: 
+                0 0 10px #ffd700,
+                0 0 20px #ffd700,
+                0 0 40px #b8860b;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        /* Arabic Ayat — CHHOTA FONT + Line by Line */
+        .arabic-ayat {
+            font-size: 32px; /* ← YEH CHHOTA KAR DIYA (pehle 42px tha) */
+            line-height: 3.2;
+            color: #fff;
+            background: linear-gradient(180deg, rgba(255,215,0,0.15), transparent);
+            padding: 35px 20px;
+            border-radius: 25px;
+            margin: 35px 0;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 25px rgba(255,215,0,0.3);
+            text-shadow: 0 0 12px #ffd700;
+        }
+
+        .ayat-line {
+            display: block;
+            margin: 15px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .urdu {
+            font-size: 28px;
+            line-height: 2.5;
+            color: #fff;
+            margin: 35px 0;
+            padding: 25px;
+            background: rgba(255,215,0,0.08);
+            border-radius: 20px;
+            border-left: 5px solid #ffd700;
+            border-right: 5px solid #ffd700;
+        }
+
+        .english {
+            font-size: 24px;
+            line-height: 2.2;
+            color: #ccc;
+            font-style: italic;
+            margin: 35px 0;
+            padding: 25px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            border: 1px dashed #ffd700;
+        }
+
+        .btn-copy {
+            background: linear-gradient(45deg, #b8860b, #ffd700);
+            color: #000;
+            padding: 20px 50px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 40px 10px;
+            box-shadow: 
+                0 10px 25px rgba(255,215,0,0.5),
+                0 0 30px rgba(255,215,0,0.3);
+            transition: all 0.4s ease;
+            font-family: 'Amiri', serif;
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 20px 40px rgba(255,215,0,0.7),
+                0 0 50px rgba(255,215,0,0.5);
+            background: linear-gradient(45deg, #ffd700, #b8860b);
+        }
+
+        .islamic-icons {
+            margin: 50px 0;
+            font-size: 38px;
+            color: #ffd700;
+            text-shadow: 0 0 15px #ffd700;
+        }
+        .islamic-icons i { 
+            margin: 0 20px; 
+            animation: float 4s infinite ease-in-out; 
+        }
+        .islamic-icons i:nth-child(2) { animation-delay: 0.5s; }
+        .islamic-icons i:nth-child(3) { animation-delay: 1s; }
+        .islamic-icons i:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .footer {
+            margin: 60px 0 30px;
+            color: #b8860b;
+            font-size: 18px;
+            text-shadow: 0 0 10px #ffd700;
+        }
+
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(#ffd700, #b8860b); 
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ffd700;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>سورہ الفاتحہ</h1>
+
+    <!-- Arabic Ayat — CHHOTA FONT + Line by Line -->
+    <div class="arabic-ayat">
+        <span class="ayat-line">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ۝ ١</span>
+        <span class="ayat-line">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ۝ ٢</span>
+        <span class="ayat-line">ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ۝ ٣</span>
+        <span class="ayat-line">مَٰلِكِ يَوْمِ ٱلدِّينِ ۝ ٤</span>
+        <span class="ayat-line">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ ٥</span>
+        <span class="ayat-line">ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ۝ ٦</span>
+        <span class="ayat-line">صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ ۝ ٧</span>
+    </div>
+
+    <div class="urdu">
+        اللہ کے نام سے جو رحمن اور رحیم ہے<br>
+        سب تعریفیں اللہ کے لیے ہیں جو تمام جہانوں کا پالنے والا ہے<br>
+        جو نہایت رحم کرنے والا، بہت مہربان ہے<br>
+        انصاف کے دن کا مالک ہے<br>
+        ہم تیری ہی عبادت کرتے ہیں اور تجھ سے ہی مدد مانگتے ہیں<br>
+        ہمیں سیدھے راستے کی ہدایت دے<br>
+        ان لوگوں کے راستے جن پر تو نے انعام کیا، نہ ان کے جن پر غضب ہوا اور نہ گمراہوں کے
+    </div>
+
+    <div class="english">
+        In the name of Allah, the Entirely Merciful, the Especially Merciful.<br>
+        [All] praise is [due] to Allah, Lord of the worlds...<br>
+        Guide us to the straight path...
+    </div>
+
+    <div class="islamic-icons">
+        <i class="fas fa-kaaba"></i>
+        <i class="fas fa-mosque"></i>
+        <i class="fas fa-star-and-crescent"></i>
+        <i class="fas fa-book-quran"></i>
+    </div>
+
+    <button class="btn-copy" onclick="copySurah()">
+        <i class="fas fa-copy"></i> کاپی کرو & شیئر کرو
+    </button>
+
+    <div class="footer">
+        © القرآن الکریم | گولڈن تھیم کے ساتھ
+    </div>
+</div>
+
+<script>
+function copySurah() {
+    const text = `بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ۝ ١\nٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ۝ ٢\nٱلرَّحْمَٰنِ ٱلرَّحِيمِ ۝ ٣\nمَٰلِكِ يَوْمِ ٱلدِّينِ ۝ ٤\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ ٥\nٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ۝ ٦\nصِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ ۝ ٧\n\n— سورہ الفاتحہ | قرآن کریم`;
+    navigator.clipboard.writeText(text).then(() => {
+        alert("سورہ کاپی ہو گئی! ❤️ واٹس ایپ میں پیسٹ کرو۔");
+    }).catch(() => {
+        alert("کاپی نہ ہو سکا۔ دستی طور پر منتخب کرکے کاپی کرو۔");
+    });
+}
+</script>
+
+</body>
+</html>
